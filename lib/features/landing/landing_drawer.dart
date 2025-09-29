@@ -7,83 +7,115 @@ class LandingDrawer extends StatelessWidget {
   final int selected;
   final ValueChanged<int> onSelect;
   final VoidCallback onLogin;
-  final VoidCallback onRegister;
+  final VoidCallback? onRegister;
   const LandingDrawer({
     super.key,
     required this.width,
     required this.selected,
     required this.onSelect,
     required this.onLogin,
-    required this.onRegister,
+    this.onRegister,
   });
 
   @override
   Widget build(BuildContext context) {
     const items = ['Beranda', 'Paket', 'Tutorial', 'Tentang Kami'];
 
-    Widget card(String t, bool sel, VoidCallback onTap) => AnimatedContainer(
-          duration: const Duration(milliseconds: 180),
-          decoration: BoxDecoration(
-            color: sel ? AppColors.joyin : Colors.white,
-            borderRadius: BorderRadius.circular(14),
-            border: sel ? null : Border.all(color: AppColors.sidebarBorder, width: 1.2),
-            boxShadow: [
-              BoxShadow(
-                color: Colors.black.withOpacity(sel ? .06 : .04),
-                blurRadius: sel ? 8 : 6,
-                offset: const Offset(0, 2),
-              )
-            ],
-          ),
-          child: Material(
-            color: Colors.transparent,
-            borderRadius: BorderRadius.circular(14),
-            child: InkWell(
-              onTap: onTap,
-              borderRadius: BorderRadius.circular(14),
-              child: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
-                child: Text(
-                  t,
-                  style: GoogleFonts.poppins(
-                      fontSize: 13.5, fontWeight: FontWeight.w700, color: sel ? Colors.white : const Color(0xFF3F3F46)),
+    Widget navTile(String label, bool active, VoidCallback onTap) {
+      final radius = BorderRadius.circular(16);
+      return AnimatedContainer(
+        duration: const Duration(milliseconds: 180),
+        decoration: BoxDecoration(
+          color: active ? AppColors.joyin : Colors.transparent,
+          borderRadius: radius,
+          border: active ? null : Border.all(color: AppColors.sidebarBorder, width: 1.3),
+          boxShadow: active
+              ? [
+                  BoxShadow(
+                    color: AppColors.joyin.withOpacity(.28),
+                    offset: const Offset(0, 12),
+                    blurRadius: 24,
+                  ),
+                ]
+              : null,
+        ),
+        child: Material(
+          color: Colors.transparent,
+          borderRadius: radius,
+          child: InkWell(
+            onTap: onTap,
+            borderRadius: radius,
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 14),
+              child: Text(
+                label,
+                style: GoogleFonts.poppins(
+                  fontSize: 14,
+                  fontWeight: FontWeight.w600,
+                  color: active ? Colors.white : const Color(0xFF3F3F46),
                 ),
               ),
             ),
           ),
-        );
-
-    Widget authBtn(String t, VoidCallback onTap) => SizedBox(
-          height: 44,
-          child: OutlinedButton(
-            onPressed: onTap,
-            style: OutlinedButton.styleFrom(
-              side: const BorderSide(color: AppColors.sidebarBorder, width: 1.2),
-              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
-            ),
-            child: Text(t, style: GoogleFonts.poppins(fontWeight: FontWeight.w600)),
-          ),
-        );
+        ),
+      );
+    }
 
     return Material(
       elevation: 10,
       child: Container(
         width: width,
         color: Colors.white,
-        padding: const EdgeInsets.fromLTRB(16, 18, 16, 14),
-        child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-          const SizedBox(height: 8),
-          Center(child: Image.asset('assets/images/logo_joyin.png', width: 96)),
-          const SizedBox(height: 22),
-          for (int i = 0; i < items.length; i++) ...[
-            card(items[i], selected == i, () => onSelect(i)),
-            const SizedBox(height: 14),
+        padding: const EdgeInsets.fromLTRB(18, 24, 18, 20),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Center(
+              child: Image.asset('assets/images/logo_joyin.png', width: 92),
+            ),
+            const SizedBox(height: 30),
+            for (var i = 0; i < items.length; i++) ...[
+              navTile(items[i], selected == i, () => onSelect(i)),
+              const SizedBox(height: 14),
+            ],
+            const Spacer(),
+            SizedBox(
+              height: 46,
+              child: ElevatedButton(
+                onPressed: onLogin,
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: AppColors.btnPrimary,
+                  foregroundColor: Colors.white,
+                  elevation: 0,
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(14),
+                  ),
+                ),
+                child: Text(
+                  'Login',
+                  style: GoogleFonts.poppins(
+                    fontWeight: FontWeight.w600,
+                    fontSize: 14,
+                  ),
+                ),
+              ),
+            ),
+            if (onRegister != null) ...[
+              const SizedBox(height: 12),
+              TextButton(
+                onPressed: onRegister,
+                style: TextButton.styleFrom(
+                  foregroundColor: const Color(0xFF3F3F46),
+                  textStyle: GoogleFonts.poppins(
+                    fontWeight: FontWeight.w500,
+                    fontSize: 13,
+                  ),
+                ),
+                child: const Text('Register'),
+              ),
+            ],
           ],
-          const Spacer(),
-          authBtn('Login', onLogin),
-          const SizedBox(height: 10),
-          authBtn('Register', onRegister),
-        ]),
+        ),
       ),
     );
   }

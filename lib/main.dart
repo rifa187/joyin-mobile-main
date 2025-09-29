@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'core/user_session.dart';
-import 'features/landing/landing_page.dart';
+import 'features/onboarding/onboarding_page.dart';
+import 'features/auth/login_page.dart';
+import 'features/landing/joyin.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -23,7 +25,24 @@ class MyApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       title: 'Joyin',
       theme: base.copyWith(textTheme: GoogleFonts.poppinsTextTheme(base.textTheme)),
-      home: const LandingPage(),
+      initialRoute: '/onboarding',
+      routes: {
+        '/': (context) => const JoyinPage(),
+        '/login': (context) => const LoginPage(),
+        '/onboarding': (context) => const OnboardingPage(),
+      },
+      // Fallback route in case direct navigation is used
+      onGenerateRoute: (settings) {
+        if (settings.name == '/login') {
+          return MaterialPageRoute(builder: (context) => const LoginPage());
+        }
+        if (settings.name == '/onboarding') {
+          return MaterialPageRoute(builder: (context) => const OnboardingPage());
+        }
+        return MaterialPageRoute(builder: (context) => const JoyinPage());
+      },
     );
   }
 }
+
+

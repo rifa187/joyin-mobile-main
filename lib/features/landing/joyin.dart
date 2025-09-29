@@ -1,6 +1,7 @@
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import '../../core/app_colors.dart';
+import '../../core/user_session.dart';
 import '../../widgets/buttons.dart'; // untuk FilledWideBtn (tombol primer)
 import '../../widgets/gaps.dart';
 import 'landing_drawer.dart';
@@ -8,13 +9,13 @@ import 'sections.dart';
 import '../auth/login_page.dart';
 import '../auth/register_page.dart';
 
-class LandingPage extends StatefulWidget {
-  const LandingPage({super.key});
+class JoyinPage extends StatefulWidget {
+  const JoyinPage({super.key});
   @override
-  State<LandingPage> createState() => _LandingPageState();
+  State<JoyinPage> createState() => _JoyinPageState();
 }
 
-class _LandingPageState extends State<LandingPage> {
+class _JoyinPageState extends State<JoyinPage> {
   static const _drawerW = 265.0;
   bool _open = false, _press = false;
   int _selected = 0;
@@ -48,6 +49,13 @@ class _LandingPageState extends State<LandingPage> {
       _selected = i;
       _open = false;
     });
+    
+    // Check if user is selecting 'Paket' (index 1) and redirect to login if not authenticated
+    if (i == 1 && !UserSession.instance.isLoggedIn) {
+      Navigator.of(context).pushNamed('/login');
+      return;
+    }
+    
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (i == 0) _goTop();
       if (i == 1) _goPricing();
@@ -334,3 +342,4 @@ class _SecondaryWideBtn extends StatelessWidget {
     );
   }
 }
+

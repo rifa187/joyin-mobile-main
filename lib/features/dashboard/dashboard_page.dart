@@ -48,8 +48,17 @@ class _DashboardPageState extends State<DashboardPage> {
         // TODO: Navigate to laporan page
         break;
       case 2:
-        // Paket Saya page
-        // TODO: Navigate to paket saya page
+        // Check if user is logged in before navigating to Paket Saya
+        if (!UserSession.instance.isLoggedIn) {
+          // Navigate to login page if not logged in
+          Navigator.of(context).pushNamed('/login');
+        } else {
+          // Navigate to Paket Saya page
+          // TODO: Implement actual Paket Saya page
+          ScaffoldMessenger.of(context).showSnackBar(
+            const SnackBar(content: Text('Navigating to Paket Saya page...')),
+          );
+        }
         break;
       case 3:
         // Pengaturan Bot page

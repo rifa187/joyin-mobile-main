@@ -1,4 +1,4 @@
-package com.example.landing_page
+package com.example.joyin
 
 import io.flutter.embedding.android.FlutterActivity
 

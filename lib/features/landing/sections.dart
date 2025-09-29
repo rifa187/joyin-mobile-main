@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../../core/app_colors.dart';
+import '../../core/user_session.dart';
 import '../../widgets/gaps.dart';
 
 /// ===================== FEATURE LIST =====================
@@ -223,7 +224,9 @@ class _PricingCard extends StatelessWidget {
                     width: 180,
                     height: 42,
                     child: ElevatedButton(
-                      onPressed: () {},
+                      onPressed: () {
+                        _handlePackageSelection(context);
+                      },
                       style: ElevatedButton.styleFrom(
                         backgroundColor: const Color(0xFFFFB400),
                         foregroundColor: Colors.white,
@@ -239,6 +242,20 @@ class _PricingCard extends StatelessWidget {
           ]),
         ),
       );
+
+  void _handlePackageSelection(BuildContext context) {
+    // Check if user is logged in
+    if (!UserSession.instance.isLoggedIn) {
+      // Navigate to login page if not logged in
+      Navigator.of(context).pushNamed('/login');
+    } else {
+      // If logged in, proceed with package selection
+      // TODO: Implement actual package selection flow
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Pemilihan paket akan dilanjutkan...')),
+      );
+    }
+  }
 }
 
 /// ===================== TESTIMONIALS (Slider) =====================

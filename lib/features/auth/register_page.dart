@@ -24,7 +24,11 @@ class _RegisterPageState extends State<RegisterPage> {
 
   @override
   void dispose() {
-    name.dispose(); email.dispose(); phone.dispose(); pass.dispose(); pass2.dispose();
+    name.dispose();
+    email.dispose();
+    phone.dispose();
+    pass.dispose();
+    pass2.dispose();
     super.dispose();
   }
 
@@ -36,7 +40,9 @@ class _RegisterPageState extends State<RegisterPage> {
     final pw = pass.text;
 
     if (nm.isEmpty || em.isEmpty || pw.isEmpty || pw != pass2.text) {
-      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Lengkapi data & pastikan password sama')));
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Lengkapi data & pastikan password sama')),
+      );
       return;
     }
 
@@ -47,32 +53,53 @@ class _RegisterPageState extends State<RegisterPage> {
     final ok = await UserSession.instance.login(email: em, password: pw);
     if (!mounted) return;
     if (ok) {
-      Navigator.of(context).pushReplacement(MaterialPageRoute(builder: (_) => const DashboardPage()));
+      Navigator.of(context).pushReplacement(
+        MaterialPageRoute(builder: (_) => const DashboardPage()),
+      );
     } else {
-      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Terjadi kesalahan login')));
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Terjadi kesalahan login')),
+      );
     }
   }
 
   @override
   Widget build(BuildContext context) {
+    final bottomInset = MediaQuery.of(context).viewInsets.bottom;
+
     return Scaffold(
       backgroundColor: Colors.white,
       body: SafeArea(
-        child: Center(
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 520),
-            child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 28, vertical: 18),
+        child: SingleChildScrollView(
+          padding: EdgeInsets.fromLTRB(28, 18, 28, 18 + bottomInset),
+          child: Align(
+            alignment: Alignment.topCenter,
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 520),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
+                mainAxisSize: MainAxisSize.min,
                 children: [
-                  Row(children: [IconButton(onPressed: () => Navigator.of(context).pop(), icon: const Icon(Icons.chevron_left))]),
+                  Align(
+                    alignment: Alignment.centerLeft,
+                    child: IconButton(
+                      onPressed: () => Navigator.of(context).pop(),
+                      icon: const Icon(Icons.chevron_left),
+                    ),
+                  ),
                   gap(4),
-                  Text('Sign Up', textAlign: TextAlign.center, style: GoogleFonts.poppins(fontSize: 22, fontWeight: FontWeight.w800)),
+                  Text(
+                    'Sign Up',
+                    textAlign: TextAlign.center,
+                    style: GoogleFonts.poppins(fontSize: 22, fontWeight: FontWeight.w800),
+                  ),
                   gap(4),
-                  Text('Create your account', textAlign: TextAlign.center, style: GoogleFonts.poppins(color: const Color(0xFF8892A0))),
+                  Text(
+                    'Create your account',
+                    textAlign: TextAlign.center,
+                    style: GoogleFonts.poppins(color: const Color(0xFF8892A0)),
+                  ),
                   gap(22),
-
                   RoundField(c: name, hint: 'Enter Your Name'),
                   gap(12),
                   RoundField(c: email, hint: 'Enter Email Address'),
@@ -83,30 +110,50 @@ class _RegisterPageState extends State<RegisterPage> {
                   gap(12),
                   RoundField(c: pass2, hint: 'Confirm Password', ob: true),
                   gap(12),
-
                   Row(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Checkbox(value: agree, onChanged: (v) => setState(() => agree = v ?? false)),
+                      Checkbox(
+                        value: agree,
+                        onChanged: (v) => setState(() => agree = v ?? false),
+                      ),
                       const SizedBox(width: 6),
-                      Expanded(child: RichText(text: TextSpan(
-                        style: GoogleFonts.poppins(color: const Color(0xFF8B8B8B)),
-                        children: [const TextSpan(text: 'I understand the '), TextSpan(text: 'terms & policy', style: GoogleFonts.poppins(color: const Color(0xFF20BFA2), fontWeight: FontWeight.w600))],
-                      ))),
+                      Expanded(
+                        child: RichText(
+                          text: TextSpan(
+                            style: GoogleFonts.poppins(color: const Color(0xFF8B8B8B)),
+                            children: [
+                              const TextSpan(text: 'I understand the '),
+                              TextSpan(
+                                text: 'terms & policy',
+                                style: GoogleFonts.poppins(
+                                  color: const Color(0xFF20BFA2),
+                                  fontWeight: FontWeight.w600,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
                     ],
                   ),
                   gap(6),
-
                   ElevatedButton(
                     onPressed: agree ? _signUp : null,
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: const Color(0xFF63D1BE), foregroundColor: Colors.white,
-                      elevation: 2, padding: const EdgeInsets.symmetric(vertical: 14),
-                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
+                      backgroundColor: const Color(0xFF63D1BE),
+                      foregroundColor: Colors.white,
+                      elevation: 2,
+                      padding: const EdgeInsets.symmetric(vertical: 14),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(24),
+                      ),
                     ),
-                    child: Text('Sign Up', style: GoogleFonts.poppins(fontWeight: FontWeight.w700)),
+                    child: Text(
+                      'Sign Up',
+                      style: GoogleFonts.poppins(fontWeight: FontWeight.w700),
+                    ),
                   ),
-
                   gap(18),
                   const DividerWithText(text: 'or'),
                   gap(14),

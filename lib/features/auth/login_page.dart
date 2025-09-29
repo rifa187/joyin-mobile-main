@@ -26,6 +26,8 @@ class _LoginPageState extends State<LoginPage> {
     final ok = await UserSession.instance.login(email: email.text.trim(), password: pass.text);
     if (!mounted) return;
     if (ok) {
+      // Check if there's a pending action (like package selection)
+      // For now, redirect to dashboard
       Navigator.of(context).pushReplacement(MaterialPageRoute(builder: (_) => const DashboardPage()));
     } else {
       ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Email / password salah')));

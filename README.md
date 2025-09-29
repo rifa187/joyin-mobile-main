@@ -1,4 +1,4 @@
-# landing_page
+# Joyin
 
 A new Flutter project.
 
